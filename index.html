@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Vaishu 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<!-- Canvas -->
+<canvas id="bgCanvas"></canvas>
+ 
+<!-- Audio — rename your song file to music.mp3 -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+ 
+<!-- Lightbox -->
+<div id="lightbox">
+  <img id="lbImg" src="" alt="">
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+ 
+<!-- ═══════════════════════════
+     PASSWORD GATE
+════════════════════════════ -->
+<div id="passwordGate">
+  <div class="gate-inner">
+    <div class="gate-rose">🌹</div>
+    <p class="gate-label">Hey Vaishu…</p>
+    <p class="gate-question">Which word is it that<br>I always address you with?</p>
+    <div class="gate-input-wrap">
+      <input id="gateInput" type="text" placeholder="Type the word…" autocomplete="off" spellcheck="false">
+      <button id="gateBtn" onclick="checkPassword()">Open ❤️</button>
+    </div>
+    <p class="gate-hint" id="gateHint"></p>
+  </div>
+</div>
+ 
+<!-- ═══════════════════════════
+     START SCREEN
+════════════════════════════ -->
+<div id="startScreen" style="display:none;">
+  <div class="heartbeat-icon">🌹</div>
+  <p class="enter-label">Something special is waiting for you, Vaishu…</p>
+  <p class="enter-sub">Tap anywhere to open</p>
+</div>
+ 
+<!-- ═══════════════════════════
+     HERO
+════════════════════════════ -->
+<section id="hero">
+  <p class="hero-top">From Mandar, with all his heart</p>
+  <h1><span id="typing-line"></span></h1>
+  <p class="hero-sub">Tula आठवतो… every single moment.</p>
+</section>
+ 
+<!-- ═══════════════════════════
+     APOLOGY
+════════════════════════════ -->
+<section id="apology">
+  <h2 class="section-label reveal">An honest heart</h2>
+  <div class="apology-card reveal">
+    <p>
+      Vaishu… माझी Vaishnavi. मला माहीत आहे की आपल्यामध्ये काही गोष्टी चुकीच्या झाल्या.
+      काही शब्द असे निघाले जे नको होते, काही क्षण असे गेले जे मला परत आणायचे आहेत.
+    </p>
+    <p>
+      Tu door गेलीस… आणि त्या दुरीत मला समजलं —
+      तू नसशील तर हे सगळं किती रिकामं वाटतं.
+      I was wrong, and I am sorry from the deepest part of me.
+    </p>
+    <p>
+      Tu माझ्यासाठी फक्त एक व्यक्ती नाहीस —
+      तू माझी सकाळ आहेस, माझी शांती आहेस, माझं घर आहेस.
+      And I never want to lose that again.
+    </p>
+    <div class="divider"></div>
+    <p class="sign">— तुझाच Mandar 🌹</p>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════
+     PHOTO GALLERY
+     Supports .jpg and .jpeg — just use your actual filenames below
+════════════════════════════ -->
+<section id="gallery">
+  <h2 class="section-label reveal">Our memories</h2>
+  <p class="serif-italic reveal" style="font-size:1.2rem;color:var(--muted);margin-bottom:8px;">
+    आपले क्षण… जे मी कधीच विसरणार नाही
+  </p>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" data-caption="तू हसतेस तेव्हा माझं जग उजळतं 🌸">
+      <img src="photo1.jpeg" alt="Memory 1" onerror="this.src='https://placehold.co/300x400/1a0a10/c9607a?text=Photo+1'">
+      <div class="caption">तू हसतेस तेव्हा माझं जग उजळतं 🌸</div>
+    </div>
+    <div class="gallery-item" data-caption="The day I knew you were everything 💫">
+      <img src="photo2.jpeg" alt="Memory 2" onerror="this.src='https://placehold.co/300x400/1a0a10/c9607a?text=Photo+2'">
+      <div class="caption">The day I knew you were everything 💫</div>
+    </div>
+    <div class="gallery-item" data-caption="तुझ्याबरोबर प्रत्येक क्षण सुंदर असतो ❤️">
+      <img src="photo3.jpeg" alt="Memory 3" onerror="this.src='https://placehold.co/300x400/1a0a10/c9607a?text=Photo+3'">
+      <div class="caption">तुझ्याबरोबर प्रत्येक क्षण सुंदर असतो ❤️</div>
+    </div>
+    <div class="gallery-item" data-caption="My favourite place — beside you 🥀">
+      <img src="photo4.jpeg" alt="Memory 4" onerror="this.src='https://placehold.co/300x400/1a0a10/c9607a?text=Photo+4'">
+      <div class="caption">My favourite place — beside you 🥀</div>
+    </div>
+    <div class="gallery-item" data-caption="हे दिवस परत यावेत… तुझ्यासोबत 🌹">
+      <img src="photo5.jpeg" alt="Memory 5" onerror="this.src='https://placehold.co/300x400/1a0a10/c9607a?text=Photo+5'">
+      <div class="caption">हे दिवस असेच कायम राहावेत… तुझ्यासोबत 🌹</div>
+    </div>
+    <div class="gallery-item" data-caption="Forever wouldn't be enough with you 💕">
+      <img src="photo6.jpeg" alt="Memory 6" onerror="this.src='https://placehold.co/300x400/1a0a10/c9607a?text=Photo+6'">
+      <div class="caption">Forever wouldn't be enough with you 💕</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════
+     REASONS
+════════════════════════════ -->
+<section id="reasons">
+  <h2 class="section-label reveal">Why I love you</h2>
+  <p class="serif-italic reveal" style="font-size:1.2rem;color:var(--muted);margin-bottom:16px;">
+    तुझ्यावर प्रेम का करतो… कारणे अनंत आहेत
+  </p>
+  <div class="reasons-list" id="reasonsList">
+    <div class="reason-item">
+      <div class="reason-num">01</div>
+      <div class="reason-text">
+        <strong>तुझं ते हसणं</strong>
+        <span>The way your smile lights up even the darkest room — it's the most beautiful thing I've ever seen. माझ्यासाठी ते एक औषध आहे.</span>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">02</div>
+      <div class="reason-text">
+        <strong>तुझी काळजी</strong>
+        <span>The way you care about everyone around you, quietly and deeply — तू कधीच स्वतःचा विचार आधी करत नाहीस. That selflessness is rare and I admire it so much.</span>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">03</div>
+      <div class="reason-text">
+        <strong>तुझा स्पर्श</strong>
+        <span>Even a simple touch from you makes everything feel okay. तुझ्यासोबत असल्यावर जगातली कोणतीही काळजी नसते.</span>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">04</div>
+      <div class="reason-text">
+        <strong>The way you understand me</strong>
+        <span>तू मला न सांगताही समजतेस. You read my silence, you feel my mood — and you always know exactly what to do.</span>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">05</div>
+      <div class="reason-text">
+        <strong>तुझी ताकद</strong>
+        <span>You are stronger than you know, Vaishu. The way you face everything with grace — तू माझी inspiration आहेस, खरंच.</span>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">06</div>
+      <div class="reason-text">
+        <strong>Simply… you</strong>
+        <span>Not just parts of you — all of you. Every flaw, every laugh, every quiet moment. तू संपूर्ण आहेस, माझ्यासाठी.</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════
+     PROMISE
+════════════════════════════ -->
+<section id="promise">
+  <div class="promise-wrap">
+    <div class="promise-ring reveal">🌹</div>
+    <h2 class="promise-title reveal">My promises<br><em>to you</em></h2>
+    <p class="promise-body reveal">
+      Vaishu, हे शब्द फक्त शब्द नाहीत — हे माझं वचन आहे.
+      I say this with everything I am…
+    </p>
+    <ul class="promise-items reveal">
+      <li>तुला कधीच एकट्या वाटू देणार नाही, मग तू कितीही दूर असलीस तरी.</li>
+      <li>I will listen more, argue less — and always choose us over my ego.</li>
+      <li>तुझ्या प्रत्येक स्वप्नासाठी मी तुझ्या बाजूला असेन, शेवटपर्यंत.</li>
+      <li>I will never stop showing you how much you mean to me.</li>
+      <li>आपल्यातले भांडण कधीही आपल्या प्रेमापेक्षा मोठे होऊ देणार नाही.</li>
+    </ul>
+    <div class="divider reveal"></div>
+    <p class="promise-body reveal" style="font-size:1rem;">
+      Come back to me, Vaishu. 🌹<br>
+      <em>तुझ्याशिवाय घर घर वाटत नाही.</em>
+    </p>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════
+     LOVE CALCULATOR
+════════════════════════════ -->
+<section id="calculator">
+  <h2 class="section-label reveal">Just for fun 💕</h2>
+  <div class="calc-card reveal">
+    <p class="calc-title">Our Love Score</p>
+    <div class="calc-inputs">
+      <input id="name1" value="Mandar" placeholder="Your name">
+      <input id="name2" value="Vaishnavi" placeholder="Her name">
+    </div>
+    <button class="calc-btn" onclick="calculateLove()">Calculate ❤️</button>
+    <div class="calc-result" id="calcResult">
+      <span id="lovePercent"></span>
+      <span class="result-msg" id="loveMsg"></span>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════
+     CLOSING
+════════════════════════════ -->
+<section id="closing">
+  <p class="closing-big reveal">
+    तू माझी<br><em>Vaishu</em><br>आहेस…
+  </p>
+  <div class="divider reveal"></div>
+  <p class="closing-sub reveal">
+    आणि राहशील. Always and always.<br>
+    I love you more than these words can ever hold. 🌹
+  </p>
+  <p class="closing-from reveal">— Mandar, forever yours</p>
+</section>
+ 
+<script src="script.js"></script>
+</body>
+</html>
